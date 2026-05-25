@@ -11,7 +11,8 @@ export const metadata: Metadata = {
 };
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  const { user, isAdmin } = await ensureProfile();
+  const { user, profile, isAdmin } = await ensureProfile();
+  const displayName = profile?.display_name ?? user?.email ?? "Usuario";
 
   return (
     <html lang="pt-BR">
@@ -34,11 +35,21 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
                 </Link>
               ) : null}
               {user ? (
-                <form action={signOut}>
-                  <button className="icon-button" type="submit" aria-label="Sair" title="Sair">
-                    <LogOut size={18} aria-hidden="true" />
-                  </button>
-                </form>
+                <div className="topbar-user">
+                  {profile?.avatar_url ? (
+                    <img className="topbar-avatar" src={profile.avatar_url} alt="" />
+                  ) : (
+                    <span className="topbar-avatar topbar-avatar-fallback" aria-hidden="true">
+                      {displayName.slice(0, 1).toUpperCase()}
+                    </span>
+                  )}
+                  <span className="topbar-name">{displayName}</span>
+                  <form action={signOut}>
+                    <button className="icon-button" type="submit" aria-label="Sair" title="Sair">
+                      <LogOut size={18} aria-hidden="true" />
+                    </button>
+                  </form>
+                </div>
               ) : (
                 <Link href="/login" className="button secondary">
                   <LogIn size={18} aria-hidden="true" />

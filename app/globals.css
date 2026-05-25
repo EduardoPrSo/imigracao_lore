@@ -90,6 +90,40 @@ select {
   justify-content: flex-end;
 }
 
+.topbar-user {
+  align-items: center;
+  display: inline-flex;
+  gap: 10px;
+  min-width: 0;
+}
+
+.topbar-avatar {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  flex: 0 0 auto;
+  height: 34px;
+  object-fit: cover;
+  width: 34px;
+}
+
+.topbar-avatar-fallback {
+  align-items: center;
+  background: var(--brand);
+  color: #fff;
+  display: inline-flex;
+  font-weight: 800;
+  justify-content: center;
+}
+
+.topbar-name {
+  color: var(--ink);
+  font-weight: 700;
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .button,
 .icon-button {
   align-items: center;
@@ -291,6 +325,23 @@ select {
   font-size: clamp(36px, 7vw, 72px);
   line-height: 1;
   margin: 0 0 14px;
+}
+
+.story-author {
+  align-items: center;
+  color: var(--muted);
+  display: inline-flex;
+  font-size: 16px;
+  font-weight: 700;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.story-author img {
+  border-radius: 999px;
+  height: 34px;
+  object-fit: cover;
+  width: 34px;
 }
 
 .story-body {
@@ -631,6 +682,7 @@ select {
 .admin-list {
   display: grid;
   gap: 10px;
+  margin-top: 16px;
 }
 
 .admin-item {
@@ -646,6 +698,30 @@ select {
 .admin-item p {
   color: var(--muted);
   margin: 4px 0 0;
+}
+
+.admin-person {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+  min-width: 0;
+}
+
+.admin-person img {
+  border-radius: 999px;
+  height: 42px;
+  object-fit: cover;
+  width: 42px;
+}
+
+.role-badge {
+  align-items: center;
+  color: var(--brand-strong);
+  display: inline-flex;
+  font-size: 13px;
+  font-weight: 800;
+  gap: 5px;
+  margin-top: 6px;
 }
 
 .inline-actions {
@@ -692,6 +768,19 @@ select {
   .figure-footer {
     align-items: stretch;
     grid-template-columns: 1fr;
+  }
+
+  .nav-actions {
+    justify-content: flex-start;
+  }
+
+  .topbar {
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .topbar-name {
+    max-width: 130px;
   }
 
   .figure-footer {

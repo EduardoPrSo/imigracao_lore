@@ -1,17 +1,17 @@
 import { Star } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
-import type { Guide } from "@/lib/types";
+import type { HomeGuide } from "@/lib/types";
 import { SearchableGuideList } from "./SearchableGuideList";
 
 export default async function Home() {
   const supabase = await createClient();
   const { data: guides } = await supabase
     .from("guides")
-    .select("*")
+    .select("id, slug, title, summary")
     .eq("published", true)
     .order("sort_order", { ascending: true })
     .order("created_at", { ascending: false })
-    .returns<Guide[]>();
+    .returns<HomeGuide[]>();
 
   return (
     <main className="home-grid">

@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import type { Figure, GuideWithFigures } from "@/lib/types";
+import type { Figure, Guide, GuideAuthor } from "@/lib/types";
 import { CopyImageButton } from "./CopyImageButton";
 
 type PageProps = {
@@ -28,22 +28,45 @@ export default async function StoryPage({ params }: PageProps) {
   const supabase = await createClient();
   const { data: guide } = await supabase
     .from("guides")
-    .select("*, figures(*)")
+    .select(
+      "id, slug, title, summary, content, resumo_content, personagens_content, historia_content, pistas_content, etapas_content, cover_image_path, published, sort_order, created_by, updated_by, created_at, updated_at"
+    )
     .eq("slug", slug)
     .eq("published", true)
-    .order("sort_order", { foreignTable: "figures", ascending: true })
-    .single<GuideWithFigures>();
+    .single<Guide>();
 
   if (!guide) {
     notFound();
   }
 
-  const figures = [...(guide.figures ?? [])].sort((a, b) => a.sort_order - b.sort_order);
+  const [figuresResult, authorResult] = await Promise.all([
+    supabase.from("figures").select("*").eq("guide_id", guide.id).order("sort_order", { ascending: true }).returns<Figure[]>(),
+    guide.created_by
+      ? supabase.rpc("get_published_guide_author", { p_guide_id: guide.id }).maybeSingle<GuideAuthor>()
+      : Promise.resolve({ data: null })
+  ]);
+  const figures = figuresResult.data ?? [];
+  let author = authorResult.data;
+
+  if (!author && guide.created_by) {
+    const { data: fallbackAuthor } = await supabase
+      .from("profiles")
+      .select("id, display_name, avatar_url")
+      .eq("id", guide.created_by)
+      .maybeSingle<GuideAuthor>();
+    author = fallbackAuthor;
+  }
 
   return (
     <main className="content-wrap">
       <header className="story-header">
         <h1>{guide.title}</h1>
+        {author ? (
+          <div className="story-author">
+            {author.avatar_url ? <img src={author.avatar_url} alt="" /> : null}
+            <span>Autor: {author.display_name ?? "Usuario do Discord"}</span>
+          </div>
+        ) : null}
         {guide.summary ? <p className="hero-copy">{guide.summary}</p> : null}
       </header>
 

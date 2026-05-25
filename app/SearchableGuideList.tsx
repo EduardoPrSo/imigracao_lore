@@ -2,9 +2,9 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import type { Guide } from "@/lib/types";
+import type { HomeGuide } from "@/lib/types";
 
-export function SearchableGuideList({ guides }: { guides: Guide[] }) {
+export function SearchableGuideList({ guides }: { guides: HomeGuide[] }) {
   const [query, setQuery] = useState("");
   const filteredGuides = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();

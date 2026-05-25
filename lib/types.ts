@@ -21,9 +21,13 @@ export type Guide = {
   cover_image_path: string | null;
   published: boolean;
   sort_order: number;
+  created_by: string | null;
+  updated_by: string | null;
   created_at: string;
   updated_at: string;
 };
+
+export type HomeGuide = Pick<Guide, "id" | "slug" | "title" | "summary">;
 
 export type Figure = {
   id: string;
@@ -38,3 +42,5 @@ export type Figure = {
 export type GuideWithFigures = Guide & {
   figures: Figure[];
 };
+
+export type GuideAuthor = Pick<Profile, "id" | "display_name" | "avatar_url">;

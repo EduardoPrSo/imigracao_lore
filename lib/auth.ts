@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import { cache } from "react";
 import { createClient } from "@/lib/supabase/server";
 import type { Profile } from "@/lib/types";
 
@@ -18,7 +19,7 @@ function getDisplayName(userMetadata: Record<string, unknown>) {
   return typeof name === "string" ? name : null;
 }
 
-export async function ensureProfile() {
+export const ensureProfile = cache(async function ensureProfile() {
   const supabase = await createClient();
   const {
     data: { user }
@@ -45,7 +46,7 @@ export async function ensureProfile() {
   const isBootstrapAdmin = Boolean(discordId && bootstrapAdminIds.includes(discordId));
 
   return { user, profile, isAdmin: Boolean(isAdmin) || isBootstrapAdmin };
-}
+});
 
 export async function requireAdmin() {
   const auth = await ensureProfile();

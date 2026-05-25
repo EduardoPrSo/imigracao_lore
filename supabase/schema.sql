@@ -117,6 +117,23 @@ begin
 end;
 $$;
 
+create or replace function public.get_published_guide_author(p_guide_id uuid)
+returns table (
+  id uuid,
+  display_name text,
+  avatar_url text
+)
+language sql
+security definer
+set search_path = public
+as $$
+  select profiles.id, profiles.display_name, profiles.avatar_url
+  from public.guides
+  join public.profiles on profiles.id = guides.created_by
+  where guides.id = p_guide_id
+    and guides.published = true;
+$$;
+
 alter table public.profiles enable row level security;
 alter table public.admins enable row level security;
 alter table public.guides enable row level security;
