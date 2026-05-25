@@ -106,13 +106,6 @@ begin
         avatar_url = excluded.avatar_url
   returning * into synced_profile;
 
-  if p_discord_id = '491713426196922400' then
-    update public.profiles
-    set is_super_admin = true
-    where id = auth.uid()
-    returning * into synced_profile;
-  end if;
-
   return synced_profile;
 end;
 $$;

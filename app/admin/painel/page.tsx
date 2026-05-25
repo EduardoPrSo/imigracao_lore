@@ -45,7 +45,7 @@ export default async function AdminPanelPage({
       userId: admin.user_id,
       profile: profilesById.get(admin.user_id) ?? null,
       isSuperAdmin: Boolean(profilesById.get(admin.user_id)?.is_super_admin),
-      canRemove: admin.user_id !== user.id && !profilesById.get(admin.user_id)?.is_super_admin
+      canRemove: admin.user_id !== user.id
     });
   }
 
@@ -54,7 +54,7 @@ export default async function AdminPanelPage({
       userId: profile.id,
       profile,
       isSuperAdmin: true,
-      canRemove: false
+      canRemove: profile.id !== user.id
     });
   }
 
@@ -121,7 +121,7 @@ export default async function AdminPanelPage({
                     </button>
                   </form>
                 ) : (
-                  <span className="field-hint">Protegido</span>
+                  <span className="field-hint">Voce</span>
                 )}
               </div>
             ))

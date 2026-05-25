@@ -286,7 +286,14 @@ export async function removeAdmin(formData: FormData) {
   const userId = value(formData, "user_id");
 
   if (userId && userId !== user.id) {
-    await supabase.from("admins").delete().eq("user_id", userId);
+    const [{ error: adminError }, { error: profileError }] = await Promise.all([
+      supabase.from("admins").delete().eq("user_id", userId),
+      supabase.from("profiles").update({ is_super_admin: false }).eq("id", userId)
+    ]);
+
+    if (adminError || profileError) {
+      redirect(`${returnTo(formData)}?error=${encodeURIComponent(adminError?.message ?? profileError?.message ?? "remove-admin-failed")}`);
+    }
   }
 
   revalidatePath("/admin");
